@@ -1,5 +1,6 @@
 import "server-only";
 import { cookies } from "next/headers";
+import { after } from "next/server";
 import {
   getRandomPhotoApi,
   trackPhotoDownloadApi,
@@ -28,8 +29,11 @@ export async function getBackgroundPhoto(): Promise<BackgroundPhotoResult> {
 
   try {
     const dto = await getRandomPhotoApi();
-    // 결과를 기다리지 않음. 실패해도 화면에는 영향 없음
-    void trackPhotoDownloadApi(dto.links.download_location).catch(() => {});
+    // 응답을 보낸 뒤 실행해 화면을 늦추지 않는다. 실패해도 화면에는 영향 없음.
+    // 그냥 await 없이 호출하면 서버리스 환경에서 응답 직후 요청이 끊길 수 있어 after를 쓴다.
+    after(() =>
+      trackPhotoDownloadApi(dto.links.download_location).catch(() => {}),
+    );
     return { photo: toBackgroundPhoto(dto), isNew: true };
   } catch {
     return { photo: null, isNew: false };

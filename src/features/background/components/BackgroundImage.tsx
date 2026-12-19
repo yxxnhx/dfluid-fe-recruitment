@@ -1,4 +1,7 @@
-import { PHOTO_WIDTHS } from "../constants/photo.constants";
+import {
+  PHOTO_WIDTHS,
+  UNSPLASH_SITE_ORIGIN,
+} from "../constants/photo.constants";
 import { getBackgroundPhoto } from "../services/getBackgroundPhoto";
 import { photoSrc, serializePhoto, withReferral } from "../utils/photo.utils";
 import { PersistPhoto } from "./PersistPhoto";
@@ -42,7 +45,7 @@ export async function BackgroundImage() {
         </a>{" "}
         on{" "}
         <a
-          href={withReferral("https://unsplash.com/")}
+          href={withReferral(UNSPLASH_SITE_ORIGIN)}
           className="underline hover:text-on-image"
         >
           Unsplash

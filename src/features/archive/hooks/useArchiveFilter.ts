@@ -22,9 +22,7 @@ export function useArchiveFilter() {
   return {
     filter,
     setContinent: (continent: ContinentFilter) => setQuery({ continent }),
-    setRange: (range: { from: number; to: number }) =>
-      // 슬라이더는 YEAR_MARKS 중 하나만 돌려준다
-      setQuery({ from: range.from as YearMark, to: range.to as YearMark }),
+    setRange: (range: { from: YearMark; to: YearMark }) => setQuery(range),
     /** 모든 필터를 기본값으로 (주소에서도 제거) */
     reset: () => setQuery(null),
   };
