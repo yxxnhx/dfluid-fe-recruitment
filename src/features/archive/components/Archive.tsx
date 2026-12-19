@@ -5,7 +5,7 @@ import { YEAR_MARKS } from "../constants/archive.constants";
 import { places } from "../data/places.data";
 import { useArchiveFilter } from "../hooks/useArchiveFilter";
 import { useDragScroll } from "../hooks/useDragScroll";
-import { filterPlaces } from "../utils/filterPlaces";
+import { filterPlaces } from "../utils/place.utils";
 import { ContinentTabs } from "./ContinentTabs";
 import { EmptyState } from "./EmptyState";
 import { PlaceCard } from "./PlaceCard";
