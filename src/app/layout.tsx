@@ -1,0 +1,16 @@
+import type { Metadata } from "next";
+import { fontVariables } from "@/styles/fonts";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "디플루이드 과제",
+  description: "디플루이드 프론트엔드 과제 전형",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="ko" className={fontVariables}>
+      <body className="min-h-dvh">{children}</body>
+    </html>
+  );
+}
