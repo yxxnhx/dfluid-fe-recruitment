@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@config "../../tailwind.config.ts";
 @import "./typography.css";
 
 /*
@@ -7,6 +8,15 @@
  * - @theme 값은 :root의 CSS 변수로도 출력되어 var(--color-link)처럼 쓸 수 있음
  */
 @theme {
+  /* ── Scale ────────────────────────────── */
+  /*
+   * 간격 단위를 1px로 설정: p-32 = 32px, mt-134 = 134px, leading-24 = 24px
+   * spacing을 쓰는 모든 유틸리티(margin, padding, gap, w, h, size, min/max, inset, leading)에 적용된다.
+   * 값을 하나하나 등록하지 않아도 어떤 정수든 쓸 수 있다.
+   */
+  --spacing: 1px;
+  --breakpoint-2xl: 1440px;
+
   /* ── Font ─────────────────────────────── */
   --font-exo: var(--font-exo-2), system-ui, sans-serif;
   --font-montserrat: var(--font-montserrat-loaded), system-ui, sans-serif;
@@ -47,6 +57,19 @@
   --container-slider: 408px; /* 연도 슬라이더 */
   --aspect-place: 360 / 227; /* 카드 이미지 비율 */
   --blur-input: 5px;
+}
+
+/*
+ * 1px 단위 유틸리티 (spacing을 쓰지 않는 속성)
+ * - rounded-10 = 10px, text-16 = font-size 16px
+ * - border-2 = 2px은 Tailwind 기본 동작이라 따로 정의하지 않음
+ */
+@utility rounded-* {
+  border-radius: calc(--value(integer) * 1px);
+}
+
+@utility text-* {
+  font-size: calc(--value(integer) * 1px);
 }
 
 /* 페이지 공통 컨테이너: 최대 1680px, 좌우 여백 80px(좁은 화면에서는 줄임) */
