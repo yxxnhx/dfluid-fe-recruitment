@@ -1,0 +1,2 @@
+# 커밋 메시지 규칙 검사 (commitlint.config.mjs)
+yarn commitlint --edit "$1"

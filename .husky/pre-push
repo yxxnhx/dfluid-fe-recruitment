@@ -1,0 +1,2 @@
+# 원격에 올리기 전 타입 오류 확인
+yarn typecheck
