@@ -6,7 +6,7 @@ import { Profile } from "../types/profile.type";
 
 function renderList(items: readonly Profile[]) {
   return (
-    <ul className="grid gap-x-5 gap-y-16 md:grid-cols-3">
+    <ul className="grid md:gap-20 md:grid-cols-3 gap-40">
       {items.map((profile) => (
         <li key={profile.id}>
           <ProfileCard {...profile} />
