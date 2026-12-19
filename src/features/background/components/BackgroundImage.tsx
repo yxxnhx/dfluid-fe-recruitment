@@ -32,7 +32,6 @@ export async function BackgroundImage() {
         )}
         sizes="100vw"
         alt="" // 장식용 배경이라 스크린 리더에서 읽지 않음
-        fetchPriority="high"
         className="absolute inset-0 size-full object-cover object-center"
       />
       <p className="absolute right-16 bottom-12 z-10 typo-caption text-on-image-sub">
