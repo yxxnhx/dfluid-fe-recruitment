@@ -1,6 +1,6 @@
 @import "tailwindcss";
+@config "../../tailwind.config.ts";
 @import "./typography.css";
-@config '../../tailwind.config.ts';
 
 /*
  * 디자인 토큰 (시안 기준 폭 1680px)
