@@ -2,12 +2,12 @@
 
 import { cn } from "@/lib/cn";
 
-export type Range = { from: number; to: number };
+export type Range<T extends number = number> = { from: T; to: T };
 
-export type RangeSliderProps = {
-  marks: readonly number[]; // 선택할 수 있는 지점 (오름차순, 같은 간격으로 배치). 예: [1000, 1300, 1700, 2000]
+export type RangeSliderProps<T extends number> = {
+  marks: readonly T[]; // 선택할 수 있는 지점 (오름차순, 같은 간격으로 배치). 예: [1000, 1300, 1700, 2000]
   value: Range;
-  onChange: (value: Range) => void;
+  onChange: (value: Range<T>) => void; // 항상 marks 중 하나를 돌려준다
   labels?: { from: string; to: string }; // 스크린 리더가 읽을 핸들 이름
   className?: string;
 };
@@ -34,13 +34,13 @@ function nearestIndex(marks: readonly number[], value: number) {
  *   input의 값은 지점의 순서(0, 1, 2…)이고, 스크린 리더에는 aria-valuetext로 실제 값을 읽어준다.
  *   네이티브 핸들 스타일은 globals.css의 range-input 유틸리티에 있다.
  */
-export function RangeSlider({
+export function RangeSlider<T extends number>({
   marks,
   value,
   onChange,
   labels = { from: "Minimum", to: "Maximum" },
   className,
-}: RangeSliderProps) {
+}: RangeSliderProps<T>) {
   const last = marks.length - 1;
   const fromIndex = nearestIndex(marks, value.from);
   const toIndex = nearestIndex(marks, value.to);
