@@ -137,6 +137,20 @@
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-link;
   }
+
+  input,
+  textarea {
+    outline: none;
+    border: none;
+  }
+
+  input:focus {
+    outline: none;
+  }
+
+  button {
+    cursor: pointer;
+  }
 }
 
 /* 모션을 줄이길 원하는 사용자 대응 */
