@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@config "../../tailwind.config.ts";
 @import "./typography.css";
 
 /*
@@ -21,8 +20,6 @@
   --font-exo: var(--font-exo-2), system-ui, sans-serif;
   --font-montserrat: var(--font-montserrat-loaded), system-ui, sans-serif;
   --font-sans: var(--font-montserrat); /* 기본 글꼴 */
-
-  --tracking-design: -0.015em;
 
   /* ── Color: 밝은 섹션 (1·3번째) ─────────── */
   --color-page: #ffffff;
