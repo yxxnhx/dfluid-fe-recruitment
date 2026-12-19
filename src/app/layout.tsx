@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { fontVariables } from "@/styles/fonts";
-import "./globals.css";
+import "../styles/globals.css";
 
 export const metadata: Metadata = {
   title: "디플루이드 과제",

@@ -1,0 +1,116 @@
+/*
+ * 타이포그래피
+ *
+ * - 시안의 텍스트 스타일 하나 = 유틸리티 클래스 하나 (폰트·굵기·크기·줄간격·자간)
+ * - 크기와 줄간격은 CSS 변수로 두고, 화면 폭에 따라 변수만 바꾼다.
+ *   클래스는 그대로라 컴포넌트에서 반응형 클래스를 따로 붙일 필요가 없다.
+ * - 값은 시안 기준(1680px 폭). 시안에 없는 좁은 화면 값은 직접 정했다.
+ * - 폰트 패밀리(--font-exo, --font-montserrat)는 globals.css의 @theme에서 정의
+ */
+
+ :root {
+  /* 모바일 (기본값) */
+  --typo-section-title-size: 32px;
+  --typo-section-title-leading: 48px;
+
+  --typo-heading-size: 24px;
+  --typo-heading-leading: 36px;
+
+  --typo-body-size: 18px;
+  --typo-body-leading: 30px;
+
+  --typo-tracking: -0.015em;
+}
+
+/* 태블릿 이상 (768px+): 시안 값 */
+@media (min-width: 768px) {
+  :root {
+    --typo-section-title-size: 48px;
+    --typo-section-title-leading: 72px;
+  }
+}
+
+/* Section Title: 섹션 제목 (1·3번째) */
+@utility typo-section-title {
+  font-family: var(--font-exo);
+  font-weight: 400;
+  font-size: var(--typo-section-title-size);
+  line-height: var(--typo-section-title-leading);
+  letter-spacing: var(--typo-tracking);
+}
+
+/* Heading: 카드 제목, 배경 섹션 제목 */
+@utility typo-heading {
+  font-family: var(--font-montserrat);
+  font-weight: 700;
+  font-size: var(--typo-heading-size);
+  line-height: var(--typo-heading-leading);
+  letter-spacing: var(--typo-tracking);
+}
+
+/* Body: 본문 */
+@utility typo-body {
+  font-family: var(--font-montserrat);
+  font-weight: 400;
+  font-size: var(--typo-body-size);
+  line-height: var(--typo-body-leading);
+  letter-spacing: var(--typo-tracking);
+}
+
+/* Link: LEARN MORE 링크 (대문자 변환 포함) */
+@utility typo-link {
+  font-family: var(--font-exo);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 30px;
+  letter-spacing: var(--typo-tracking);
+  text-transform: uppercase;
+}
+
+/* Caption: 배경 섹션 보조 문구 */
+@utility typo-caption {
+  font-family: var(--font-montserrat);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 22px;
+  letter-spacing: var(--typo-tracking);
+}
+
+/* Label: 뉴스레터 라벨 */
+@utility typo-label {
+  font-family: var(--font-exo);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: var(--typo-tracking);
+}
+
+/* Control: 입력창 텍스트·placeholder, 대륙 필터 탭 */
+@utility typo-control {
+  font-family: var(--font-exo);
+  font-weight: 400;
+  font-size: 16px;
+  letter-spacing: var(--typo-tracking);
+}
+
+/* Slider: 연도 슬라이더 핸들 숫자 (자간 기본값) */
+@utility typo-slider {
+  font-family: var(--font-exo);
+  font-weight: 400;
+  font-size: 14px;
+}
+
+/* Place Title: 장소 카드 제목행 (제목은 font-bold, 연도는 400) */
+@utility typo-place-title {
+  font-family: var(--font-montserrat);
+  font-weight: 400;
+  font-size: 16px;
+  letter-spacing: var(--typo-tracking);
+}
+
+/* Place Body: 장소 카드 본문 (6줄 말줄임은 line-clamp-6과 함께 사용) */
+@utility typo-place-body {
+  font-family: var(--font-montserrat);
+  font-weight: 400;
+  font-size: 14px;
+  letter-spacing: var(--typo-tracking);
+}
