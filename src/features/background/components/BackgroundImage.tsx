@@ -1,57 +1,39 @@
-import {
-  PHOTO_WIDTHS,
-  UNSPLASH_SITE_ORIGIN,
-} from "../constants/photo.constants";
-import { getBackgroundPhoto } from "../services/getBackgroundPhoto";
-import { photoSrc, serializePhoto, withReferral } from "../utils/photo.utils";
+import { Suspense } from "react";
+import { fetchNewPhoto, getSavedPhoto } from "../services/getBackgroundPhoto";
+import { serializePhoto } from "../utils/photo.utils";
 import { PersistPhoto } from "./PersistPhoto";
+import { PhotoWithCredit } from "./PhotoWithCredit";
 
 /**
  * 고정 배경 이미지.
  * localStorage는 서버에서 읽을 수 없어 첫 화면에 다른 이미지가 보였다 바뀐다.
  * 쿠키에 저장하면 서버가 처음부터 같은 이미지로 렌더링한다.
+ *
+ * 저장된 사진은 Suspense 없이 그린다. Suspense 안에 두면 빈 배경이 먼저 보였다가
+ * 사진이 끼워져 새로고침할 때마다 깜빡인다. 오래 걸릴 수 있는 첫 방문의 API 호출만 Suspense로 감싼다.
  */
 export async function BackgroundImage() {
-  const { photo, isNew } = await getBackgroundPhoto();
+  const saved = await getSavedPhoto();
+  if (saved) return <PhotoWithCredit photo={saved} />;
+
+  return (
+    <Suspense fallback={null}>
+      <NewPhoto />
+    </Suspense>
+  );
+}
+
+/** 첫 방문: 새 사진을 받아 보여주고 쿠키에 저장한다 */
+async function NewPhoto() {
+  const photo = await fetchNewPhoto();
 
   // 사진이 없으면 섹션의 대체 배경색만 보인다
   if (!photo) return null;
 
   return (
     <>
-      {/*
-       * next/image 대신 img를 쓴 이유:
-       * Unsplash는 images.unsplash.com URL을 직접 사용(hotlink)하도록 요구하고, CDN이 크기 변환을 해준다.
-       * next/image 최적화를 거치면 우리 서버를 통해 다시 내려주게 된다.
-       */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={photoSrc(photo, 1680)}
-        srcSet={PHOTO_WIDTHS.map((w) => `${photoSrc(photo, w)} ${w}w`).join(
-          ", ",
-        )}
-        sizes="100vw"
-        alt="" // 장식용 배경이라 스크린 리더에서 읽지 않음
-        fetchPriority="high"
-        className="absolute inset-0 size-full object-cover object-center"
-      />
-      <p className="absolute right-16 bottom-12 z-10 typo-caption text-on-image-sub">
-        Photo by{" "}
-        <a
-          href={withReferral(photo.authorUrl)}
-          className="underline hover:text-on-image"
-        >
-          {photo.author}
-        </a>{" "}
-        on{" "}
-        <a
-          href={withReferral(UNSPLASH_SITE_ORIGIN)}
-          className="underline hover:text-on-image"
-        >
-          Unsplash
-        </a>
-      </p>
-      {isNew && <PersistPhoto value={serializePhoto(photo)} />}
+      <PhotoWithCredit photo={photo} />
+      <PersistPhoto value={serializePhoto(photo)} />
     </>
   );
 }

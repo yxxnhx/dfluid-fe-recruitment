@@ -1,5 +1,6 @@
 import type { GetRandomPhotoResponseDto } from "../apis/dtos/getRandomPhoto.dto";
 import {
+  PHOTO_QUALITY,
   UNSPLASH_IMAGE_ORIGIN,
   UNSPLASH_SITE_ORIGIN,
 } from "../constants/photo.constants";
@@ -54,7 +55,7 @@ export function parsePhoto(value: string | undefined): BackgroundPhoto | null {
 export function photoSrc(photo: BackgroundPhoto, width: number): string {
   const url = new URL(photo.url);
   url.searchParams.set("w", String(width));
-  url.searchParams.set("q", "75");
+  url.searchParams.set("q", String(PHOTO_QUALITY));
   url.searchParams.set("auto", "format");
   url.searchParams.set("fit", "crop");
   return url.toString();
