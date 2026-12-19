@@ -1,12 +1,12 @@
 import Image from "next/image";
-import { Profile } from "../types/profile.type";
+import type { Profile } from "../types/profile.type";
 
 export function ProfileCard({ id, title, description, href }: Profile) {
   return (
     <article>
       <Image
         src={`/assets/${id}.png`}
-        alt="profile-image"
+        alt="" // 바로 아래 제목이 내용을 전달하므로 장식용으로 처리
         width={108}
         height={108}
         className="size-108 rounded-full object-cover"

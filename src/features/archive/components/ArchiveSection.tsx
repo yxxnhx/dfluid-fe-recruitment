@@ -9,7 +9,7 @@ function ArchiveFallback() {
   return (
     <div aria-hidden>
       <div className="mt-40 flex flex-wrap gap-20 md:mt-59">
-        <div className="h-50 w-340 rounded-full border border-filter-border" />
+        <div className="h-50 w-full rounded-full border border-filter-border md:w-340" />
         <div className="h-50 w-full max-w-slider rounded-full border border-filter-border" />
       </div>
       <div className="mt-40 -mr-[calc(50vw-50%)] flex gap-20 overflow-hidden md:mt-67">

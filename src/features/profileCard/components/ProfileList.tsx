@@ -1,12 +1,12 @@
 import { connection } from "next/server";
 import { shuffle } from "@/lib/shuffle";
 import { profiles } from "../data/profile.data";
+import type { Profile } from "../types/profile.type";
 import { ProfileCard } from "./ProfileCard";
-import { Profile } from "../types/profile.type";
 
 function renderList(items: readonly Profile[]) {
   return (
-    <ul className="grid md:gap-20 md:grid-cols-3 gap-40">
+    <ul className="grid gap-40 md:grid-cols-3 md:gap-20">
       {items.map((profile) => (
         <li key={profile.id}>
           <ProfileCard {...profile} />

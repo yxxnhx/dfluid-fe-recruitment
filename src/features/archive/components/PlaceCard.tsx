@@ -18,7 +18,8 @@ export function PlaceCard({ country, name, year, image, description }: Place) {
           src={image}
           alt={`${name} in ${country}`}
           fill
-          sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          // 카드 폭 min(400px, 85vw)에서 좌우 여백 40px을 뺀 값. 85vw가 400px이 되는 지점이 471px이다
+          sizes="(min-width: 471px) 360px, calc(85vw - 40px)"
           draggable={false}
           className="object-cover"
         />
