@@ -1,5 +1,3 @@
-import { Suspense } from "react";
-
 import { BackgroundImage } from "@/features/background/components/BackgroundImage";
 
 import { NewsletterForm } from "./NewsletterForm";
@@ -10,9 +8,7 @@ export function NewsletterSection() {
       aria-labelledby="newsletter-title"
       className="relative isolate flex min-h-740 flex-col overflow-hidden bg-neutral-800 text-center"
     >
-      <Suspense fallback={null}>
-        <BackgroundImage />
-      </Suspense>
+      <BackgroundImage />
       <div className="absolute inset-0 bg-overlay" aria-hidden />
 
       <div className="relative page-container flex flex-1 flex-col justify-between gap-106 pt-152 pb-160">
