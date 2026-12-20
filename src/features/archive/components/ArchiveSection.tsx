@@ -9,10 +9,10 @@ function ArchiveFallback() {
   return (
     <div aria-hidden>
       <div className="mt-40 flex flex-wrap gap-20 md:mt-59">
-        <div className="h-50 w-full rounded-full border border-filter-border md:w-340" />
+        <div className="h-50 w-full rounded-full border border-filter-border md:w-408" />
         <div className="h-50 w-full max-w-slider rounded-full border border-filter-border" />
       </div>
-      <div className="mt-40 -mr-[calc(50vw-50%)] flex gap-20 overflow-hidden md:mt-67">
+      <div className="mt-40 -mr-[calc(50vw-50%)] flex gap-20 overflow-hidden md:mt-68 md:gap-40">
         {Array.from({ length: 4 }, (_, i) => (
           <div
             key={i}
@@ -28,12 +28,11 @@ export function ArchiveSection() {
   return (
     <section
       aria-labelledby="archive-title"
-      className="page-container pt-120 pb-120"
+      className="page-container pt-120 pb-80"
     >
       <h2 id="archive-title" className="typo-section-title">
         Duis tincidunt ut ligula vitae mollis.
       </h2>
-      {/* nuqs는 내부에서 useSearchParams를 쓰므로 Suspense 경계가 필요하다 */}
       <Suspense fallback={<ArchiveFallback />}>
         <Archive />
       </Suspense>

@@ -14,7 +14,7 @@ export function Archive() {
   const { filter, setContinent, setRange, reset } = useArchiveFilter();
   const dragScroll = useDragScroll<HTMLUListElement>();
 
-  // 결과 목록은 상태로 따로 저장하지 않고 원본 + 필터에서 매번 계산 (상태가 어긋날 일이 없음)
+  // 결과 목록은 상태로 따로 저장하지 않고 원본 + 필터에서 매번 계산
   const results = filterPlaces(places, filter);
 
   return (
@@ -29,20 +29,13 @@ export function Archive() {
         />
       </div>
 
-      {/* 필터를 바꿀 때 결과 개수를 스크린 리더로 안내 */}
-      <p className="sr-only" aria-live="polite">
-        {results.length} places found
-      </p>
-
-      <div className="mt-40 md:mt-67">
+      <div className="mt-40 md:mt-68">
         {results.length > 0 ? (
           <ul
             {...dragScroll}
-            // 가로 스크롤 목록. 오른쪽은 화면 끝까지 이어지고(시안의 잘린 4번째 카드), 스크롤바는 숨긴다.
-            // 키보드 사용자도 화살표 키로 스크롤할 수 있도록 포커스를 받는다.
             tabIndex={0}
             aria-label="Places"
-            className="-mr-[calc(50vw-50%)] flex cursor-grab snap-x snap-mandatory [scrollbar-width:none] gap-20 overflow-x-auto overscroll-x-contain pr-[calc(50vw-50%)] select-none data-dragging:cursor-grabbing data-dragging:snap-none [&::-webkit-scrollbar]:hidden"
+            className="-mr-[calc(50vw-50%)] flex cursor-grab snap-x snap-mandatory [scrollbar-width:none] gap-20 overflow-x-auto overscroll-x-contain pr-[calc(50vw-50%)] select-none data-dragging:cursor-grabbing data-dragging:snap-none md:gap-40 [&::-webkit-scrollbar]:hidden"
           >
             {results.map((place) => (
               <li

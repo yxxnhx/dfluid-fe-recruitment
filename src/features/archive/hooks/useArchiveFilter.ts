@@ -1,7 +1,7 @@
 import { useQueryStates } from "nuqs";
 import type { YEAR_MARKS } from "../constants/archive.constants";
 import { archiveSearchParams } from "../constants/archiveSearchParams";
-import type { ContinentFilter, PlaceFilter } from "../types/place.type";
+import type { ContinentFilter } from "../types/place.type";
 
 type YearMark = (typeof YEAR_MARKS)[number];
 
@@ -13,11 +13,9 @@ export function useArchiveFilter() {
   const [query, setQuery] = useQueryStates(archiveSearchParams);
 
   // 각 값은 파서가 슬라이더 지점으로 제한하지만, 뒤바뀐 범위(?from=1700&to=1300)는 여기서 바로잡는다
-  const filter: PlaceFilter = {
-    continent: query.continent,
-    from: Math.min(query.from, query.to),
-    to: Math.max(query.from, query.to),
-  };
+  const [from, to] =
+    query.from <= query.to ? [query.from, query.to] : [query.to, query.from];
+  const filter = { continent: query.continent, from, to };
 
   return {
     filter,
