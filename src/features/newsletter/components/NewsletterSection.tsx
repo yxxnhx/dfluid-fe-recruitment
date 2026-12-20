@@ -11,8 +11,8 @@ export function NewsletterSection() {
       <BackgroundImage />
       <div className="absolute inset-0 bg-overlay" aria-hidden />
 
-      <div className="relative page-container flex flex-1 flex-col justify-between gap-106 pt-152 pb-160">
-        {/* 위쪽 묶음 */}
+      <div className="relative page-container flex flex-1 flex-col justify-between gap-116 pt-152 pb-122">
+        {/* 상단 설명 텍스트 */}
         <div>
           <h2 id="newsletter-title" className="typo-heading text-on-image">
             Sed ut perspiciatis unde omnis
@@ -26,7 +26,7 @@ export function NewsletterSection() {
             middle of text. All the Lorem Ipsum generators on the Internet tend
             to repeat predefined chunks as necessary.
           </p>
-          <hr className="my-32 border-on-image-divider" />
+          <hr className="mt-31 mb-32 border-on-image-divider" />
           <p className="typo-caption text-on-image-sub">
             Sed ut perspiciatis unde omnis iste natus error sit voluptatem
             accusantium doloremque laudantium, totam rem aperiam, eaque ipsa
@@ -34,7 +34,7 @@ export function NewsletterSection() {
           </p>
         </div>
 
-        {/* 아래쪽 폼 */}
+        {/* 하단 이메일 폼 */}
         <div className="mx-auto w-full max-w-form">
           <NewsletterForm />
         </div>

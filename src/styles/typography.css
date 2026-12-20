@@ -8,7 +8,7 @@
  * - 폰트 패밀리(--font-exo, --font-montserrat)는 globals.css의 @theme에서 정의
  */
 
- :root {
+:root {
   /* 모바일 (기본값) */
   --typo-section-title-size: 32px;
   --typo-section-title-leading: 48px;
@@ -81,6 +81,7 @@
   font-family: var(--font-exo);
   font-weight: 700;
   font-size: 16px;
+  line-height: 19px;
   letter-spacing: var(--typo-tracking);
 }
 
@@ -92,11 +93,12 @@
   letter-spacing: var(--typo-tracking);
 }
 
-/* Slider: 연도 슬라이더 핸들 숫자 (자간 기본값) */
+/* Slider: 연도 슬라이더 핸들 숫자 */
 @utility typo-slider {
   font-family: var(--font-exo);
   font-weight: 400;
   font-size: 14px;
+  letter-spacing: var(--typo-tracking);
 }
 
 /* Place Title: 장소 카드 제목행 (제목은 font-bold, 연도는 400) */
@@ -104,13 +106,15 @@
   font-family: var(--font-montserrat);
   font-weight: 400;
   font-size: 16px;
+  line-height: 20px;
   letter-spacing: var(--typo-tracking);
 }
 
-/* Place Body: 장소 카드 본문 (6줄 말줄임은 line-clamp-6과 함께 사용) */
+/* Place Body: 장소 카드 본문 */
 @utility typo-place-body {
   font-family: var(--font-montserrat);
   font-weight: 400;
   font-size: 14px;
+  line-height: 17px;
   letter-spacing: var(--typo-tracking);
 }
