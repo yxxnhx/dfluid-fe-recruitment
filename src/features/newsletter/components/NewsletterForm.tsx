@@ -37,7 +37,7 @@ export function NewsletterForm() {
             <button
               type="submit"
               aria-label="Subscribe"
-              className="flex h-full w-56 shrink-0 items-center justify-center"
+              className="flex h-full w-50 shrink-0 items-center justify-center"
             >
               <Image
                 src="/assets/icon-send.png"
@@ -53,7 +53,7 @@ export function NewsletterForm() {
           }
         />
 
-        {/* 오류·완료 메시지를 스크린 리더가 읽도록 영역을 항상 두고 내용만 바꾼다 */}
+        {/* 오류·완료 메시지 */}
         <p
           id={messageId}
           aria-live="polite"
